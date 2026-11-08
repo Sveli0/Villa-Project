@@ -39,14 +39,25 @@
 			createWall(-1, 5, 0.2, 3);
 			createWall(-7, 2, 6.2, 0.2);
 			createWall(-7, 2, 0.2, 7)
-			createWall(-7, -4.8, 6, 0.2);
+			createWall(-7, -4.8, 12.8, 0.2);
 			createWall(-1, -4.8, 0.2, 4);
 			createWall(-1, -8.8, 6, 0.2)
 			createWall(4.8, 5, 0.2, 3);
 			createWall(4.8, 2, 1, 0.2);
 			createWall(5.8, 2, 0.2, 7);
 			createWall(4.8, -5, 0.2, 4);
-			createWall(4.8, -4.8, 1, 0.2);
+			createWall(-3, 2, 0.2, 7);
+			createWall(2.8, 2, 2, 0.2);
+			createWall(1.8, 5, 0.2, 2.2);
+			createWall(-1, 2.8, 3, 0.2);
+			createWall(2.8, 2, 0.2, 7);
+			createWall(-7, -1.8, 4, 0.2);
+			createWall(3, 2, 0.2, 0.2);
+			createWall(3, 2, 0.2, 0.2);
+			obj = new THREE.Mesh(new THREE.BoxGeometry(1, 2.4, 0.2), new THREE.MeshStandardMaterial({color: 'brown'}));
+			scene.add(obj);
+			obj.position.set(0, 1.2, 0);
+			obj.rotateY(Math.PI / 4);
 
 			function createWall(x, z, length, width)
 			{
