@@ -30,11 +30,23 @@
 			villa( '8MI0800565' );
 
 			const center = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1), new THREE.MeshStandardMaterial({color: 'brown'}));
+			center.position.set(0, 0, 0);
 			scene.add(center);
 
 			var geometry, material, obj;
 
-			createWall(-1, 5, 4, 0.1);
+			createWall(-1, 5, 6, 0.2);
+			createWall(-1, 5, 0.2, 3);
+			createWall(-7, 2, 6.2, 0.2);
+			createWall(-7, 2, 0.2, 7)
+			createWall(-7, -4.8, 6, 0.2);
+			createWall(-1, -4.8, 0.2, 4);
+			createWall(-1, -8.8, 6, 0.2)
+			createWall(4.8, 5, 0.2, 3);
+			createWall(4.8, 2, 1, 0.2);
+			createWall(5.8, 2, 0.2, 7);
+			createWall(4.8, -5, 0.2, 4);
+			createWall(4.8, -4.8, 1, 0.2);
 
 			function createWall(x, z, length, width)
 			{
