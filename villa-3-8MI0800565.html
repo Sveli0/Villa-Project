@@ -28,17 +28,22 @@
 			import {villa, renderer, scene, camera, light, controls} from "villa";
 
 			villa( '8MI0800565' );
-			
-			var geometry = new THREE.BoxGeometry( 2, 2, 2 ),
-				material = new THREE.MeshLambertMaterial( {color: 'crimson'} );
-				
-			var cube = new THREE.Mesh( geometry, material );
-				cube.position.set( 0, 1, 0 );
-				cube.receiveShadow = true;
-				cube.castShadow = true;
-			
-			scene.add( cube );
 
+			const center = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1), new THREE.MeshStandardMaterial({color: 'brown'}));
+			scene.add(center);
+
+			var geometry, material, obj;
+
+			createWall(-1, 5, 4);
+
+			function createWall(x, z, length, angle)
+			{
+				geometry = new THREE.BoxGeometry(length, 2.4, 0.1);
+				material = new THREE.MeshStandardMaterial({color: 'brown'});
+				obj = new THREE.Mesh(geometry, material);
+				obj.position.set(x + length/2, 1.2, z);
+				scene.add(obj);
+			}
 		</script>
 	</body>
 </html>
