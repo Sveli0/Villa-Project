@@ -31,9 +31,7 @@
 
 			villa( '8MI0800565' );
 
-			const center = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1), new THREE.MeshStandardMaterial({color: 'brown'}));
-			center.position.set(0, 0, 0);
-			//scene.add(center);
+			// Използван е ИИ само за цикъла на 168ми ред, за да добавя сенки към цели групи обекти
 
 			var geometry, material, obj, hole, holeTwo, csg, newObj;
 
@@ -142,8 +140,6 @@
 			}
 
 			var table = new THREE.Group();
-			table.castShadow = true;
-			table.receiveShadow = true;
 			scene.add(table);
 			geometry = new THREE.CylinderGeometry(0.05, 0.05);
 			material = new THREE.MeshStandardMaterial({color: '#513B1C'});
@@ -168,10 +164,19 @@
 			obj.position.set(0, 1, -0.74);
 			table.add(obj);
 
+			// Това го погледнах с ИИ, за да не го пиша за всеки отделен елемент на масата. Бях опитал да добава сенки към цялата 'table' група, но не работеше.
+			table.traverse((child) =>
+			{
+    			if (child.isMesh)
+				{
+        			child.castShadow = true;
+        			child.receiveShadow = true;
+    			}
+			});
+
 			table.position.set(1, 0, -6.3);
-			
+
 			var plate = new THREE.Group();
-			scene.add(plate);
 
 			geometry = new THREE.CylinderGeometry(0.2, 0.08, 0.04, 32, 1, true);
 			material = new THREE.MeshStandardMaterial({color: 'white', side: THREE.DoubleSide});
@@ -184,6 +189,7 @@
 			obj.rotateX(-Math.PI / 2);
 			plate.add(obj);
 			
+			scene.add(plate);
 			plate.position.set(0.5, 1.071, -6.4);
 
 			plate = plate.clone();
@@ -197,6 +203,136 @@
 			plate = plate.clone();
 			scene.add(plate);
 			plate.position.set(0.5, 1.071, -7.6);
+
+			var meatballs = new THREE.Group();
+			table.add(meatballs);
+
+			geometry = new THREE.SphereGeometry(0.05, 12, 8);
+			material = new THREE.MeshStandardMaterial({color: '#854C30'});
+
+			obj = new THREE.Mesh(geometry, material);
+			meatballs.add(obj);
+
+			obj = new THREE.Mesh(geometry, material);
+			obj.position.set(0.1, 0, 0.1);
+			meatballs.add(obj);
+
+			obj = new THREE.Mesh(geometry, material);
+			obj.position.set(0, 0, 0.1);
+			meatballs.add(obj);
+
+			meatballs.position.set(-0.55, 1.07, -0.2);
+
+			meatballs = meatballs.clone();
+			table.add(meatballs);
+			meatballs.position.set(0.55, 1.07, -0.2);
+			meatballs.rotateZ(0.5);
+
+			meatballs = meatballs.clone();
+			table.add(meatballs);
+			meatballs.position.set(0.55, 1.07, -1.4);
+			meatballs.rotateZ(0.3);
+
+			meatballs = meatballs.clone();
+			table.add(meatballs);
+			meatballs.position.set(-0.55, 1.07, -1.4);
+			meatballs.rotateZ(0.1);
+
+			var weights = new THREE.Group();
+			scene.add(weights);
+
+			geometry = new THREE.CylinderGeometry(0.04, 0.04, 2, 12);
+			material = new THREE.MeshStandardMaterial({color: '#888888'});
+
+			obj = new THREE.Mesh(geometry, material);
+			obj.rotateZ(Math.PI / 2);
+			weights.add(obj);
+
+			geometry = new THREE.CylinderGeometry(0.3, 0.3, 0.15, 16);
+			material = new THREE.MeshStandardMaterial({color: '#333333'});
+
+			obj = new THREE.Mesh(geometry, material);
+			obj.rotateZ(Math.PI / 2);
+			obj.position.x = -0.8;
+			weights.add(obj);
+
+			obj = new THREE.Mesh(geometry, material);
+			obj.rotateZ(Math.PI / 2);
+			obj.position.x = 0.8;
+			weights.add(obj);
+
+			weights.position.set(-5, 0.3, -1.1);
+
+			weights.traverse((child) =>
+			{
+    			if (child.isMesh)
+				{
+        			child.castShadow = true;
+        			child.receiveShadow = true;
+    			}
+			});
+
+			obj = new THREE.Mesh(geometry, material);
+			hole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.15, 16));
+			csg = new CSG();
+			csg.subtract([obj, hole]);
+			newObj = csg.toMesh();
+			scene.add(newObj);
+			newObj.position.set(-6.7, 0.17, -1.4);
+			newObj.rotateZ(-1);
+			newObj.castShadow = true;
+        	newObj.castShadow = true;
+			newObj.scale.setScalar(0.5);
+			
+			obj = newObj.clone();
+			scene.add(obj);
+			obj.position.set(-6.7, 0.17, -1);
+			obj.castShadow = true;
+        	obj.castShadow = true;
+			
+			var dumbbells = new THREE.Group();
+			scene.add(dumbbells);
+
+			geometry = new THREE.CylinderGeometry(0.12, 0.12, 0.15, 12);
+			material = new THREE.MeshStandardMaterial({color: '#333333'});
+
+			obj = new THREE.Mesh(geometry, material);
+			obj.position.set(-7, 0.2, 0);
+			dumbbells.add(obj);
+
+			obj = new THREE.Mesh(geometry, material);
+			obj.position.set(-7, 0.2, 0.4);
+			dumbbells.add(obj);
+
+			obj = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.4, 8), new THREE.MeshStandardMaterial({ color: '#888888' }));
+			obj.rotateX(Math.PI / 2);
+			obj.position.set(-7, 0.2, 0.2);
+			dumbbells.add(obj);
+
+			obj = new THREE.Mesh(geometry, material);
+			obj.position.set(-6.3, 0.2, 0);
+			dumbbells.add(obj);
+
+			obj = new THREE.Mesh(geometry, material);
+			obj.position.set(-6.3, 0.2, 0.4);
+			dumbbells.add(obj);
+
+			obj = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.4, 8), new THREE.MeshStandardMaterial({ color: '#888888' }));
+			obj.rotateX(Math.PI / 2);
+			obj.position.set(-6.3, 0.2, 0.2);
+			dumbbells.add(obj);
+
+			dumbbells.position.set(0.7, -0.15, 1);
+
+			dumbbells.traverse((child) =>
+			{
+    			if (child.isMesh)
+				{
+        			child.castShadow = true;
+        			child.receiveShadow = true;
+    			}
+			});
+
 			
 		</script>
 	</body>
