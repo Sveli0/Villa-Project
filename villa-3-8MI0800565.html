@@ -280,14 +280,14 @@
 			scene.add(newObj);
 			newObj.position.set(-6.7, 0.17, -1.4);
 			newObj.rotateZ(-1);
-			newObj.castShadow = true;
+			newObj.receiveShadow = true;
         	newObj.castShadow = true;
 			newObj.scale.setScalar(0.5);
 			
 			obj = newObj.clone();
 			scene.add(obj);
 			obj.position.set(-6.7, 0.17, -1);
-			obj.castShadow = true;
+			obj.receiveShadow = true;
         	obj.castShadow = true;
 			
 			var dumbbells = new THREE.Group();
@@ -333,7 +333,26 @@
     			}
 			});
 
-			
+			var window = new THREE.Group();
+			geometry = new THREE.BoxGeometry(0.2, 1.4, 2);
+			obj = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({color: '#E42217'}));
+			hole = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.2, 1.8));
+			csg = new CSG();
+			csg.subtract([obj, hole]);
+			newObj = csg.toMesh();
+			window.add(newObj);
+
+			material = new THREE.MeshStandardMaterial({color: 0xffffff, transparent: true, opacity: 0.3, transmission: 0.9});
+			obj = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.2, 1.8), material);
+			window.add(obj);
+
+			scene.add(window);
+			window.position.set(5.9, 1.2, -0.5);
+
+			window = window.clone();
+			scene.add(window);
+			window.rotateY(Math.PI / 2);
+			window.position.set(2, 1.2, -8.9);
 		</script>
 	</body>
 </html>
