@@ -33,7 +33,7 @@
 
 			const center = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1), new THREE.MeshStandardMaterial({color: 'brown'}));
 			center.position.set(0, 0, 0);
-			scene.add(center);
+			//scene.add(center);
 
 			var geometry, material, obj, hole, holeTwo, csg, newObj;
 
@@ -48,7 +48,6 @@
 			createWall(4.8, -5, 0.2, 4);
 			createWall(2.8, 2, 2, 0.2);
 			createWall(1.8, 5, 0.2, 2.2);
-			//createWall(2.8, 2, 0.2, 7);
 			createWall(-7, -1.8, 4, 0.2);
 
 			obj = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.4, 7), new THREE.MeshStandardMaterial({color: 'brown'}));
@@ -59,6 +58,8 @@
 			newObj = csg.toMesh();
 			scene.add(newObj);
 			newObj.position.set(2.9, 1.2, -1.5);
+			newObj.castShadow = true;
+			newObj.receiveShadow = true;
 
 			obj = new THREE.Mesh(new THREE.BoxGeometry(3, 2.4, 0.2), new THREE.MeshStandardMaterial({color: 'brown'}));
 			hole = new THREE.Mesh(new THREE.BoxGeometry(1, 2, 0.2));
@@ -68,6 +69,8 @@
 			newObj = csg.toMesh();
 			scene.add(newObj);
 			newObj.position.set(0.5, 1.2, 2.9);
+			newObj.castShadow = true;
+			newObj.receiveShadow = true;
 
 			obj = new THREE.Mesh(new THREE.BoxGeometry(6, 2.4, 0.2), new THREE.MeshStandardMaterial({color: 'brown'}));
 			hole = new THREE.Mesh(new THREE.BoxGeometry(2, 1.4, 0.2));
@@ -76,6 +79,8 @@
 			newObj = csg.toMesh();
 			scene.add(newObj);
 			newObj.position.set(2, 1.2, -8.9);
+			newObj.castShadow = true;
+			newObj.receiveShadow = true;
 
 			obj = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.4, 7), new THREE.MeshStandardMaterial({color: 'brown'}));
 			hole = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.4, 2));
@@ -85,6 +90,8 @@
 			newObj = csg.toMesh();
 			scene.add(newObj);
 			newObj.position.set(5.9, 1.2, -1.5);
+			newObj.castShadow = true;
+			newObj.receiveShadow = true;
 
 			obj = new THREE.Mesh(new THREE.BoxGeometry(6, 2.4, 0.2), new THREE.MeshStandardMaterial({color: 'brown'}));
 			hole = new THREE.Mesh(new THREE.BoxGeometry(1, 2, 0.2));
@@ -94,6 +101,8 @@
 			newObj = csg.toMesh();
 			scene.add(newObj);
 			newObj.position.set(2, 1.2, 5);
+			newObj.castShadow = true;
+			newObj.receiveShadow = true;
 			
 			obj = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.4, 7), new THREE.MeshStandardMaterial({color: 'brown'}));
 			hole = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2, 1));
@@ -105,6 +114,8 @@
 			newObj = csg.toMesh();
 			scene.add(newObj);
 			newObj.position.set(-3, 1.2, -1.5);
+			newObj.castShadow = true;
+			newObj.receiveShadow = true;
 			
 			obj = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.4, 0.2), new THREE.MeshStandardMaterial({color: 'brown'}));
 			obj.rotateY(Math.PI / 4);
@@ -116,6 +127,8 @@
 			newObj = csg.toMesh();
 			scene.add(newObj);
 			newObj.position.set(2.4, 1.2, 2.4);
+			newObj.castShadow = true;
+			newObj.receiveShadow = true;
 
 			function createWall(x, z, length, width)
 			{
@@ -128,6 +141,62 @@
 				scene.add(obj);
 			}
 
+			var table = new THREE.Group();
+			table.castShadow = true;
+			table.receiveShadow = true;
+			scene.add(table);
+			geometry = new THREE.CylinderGeometry(0.05, 0.05);
+			material = new THREE.MeshStandardMaterial({color: '#513B1C'});
+
+			obj = new THREE.Mesh(geometry, material);
+			obj.position.set(1, 0.5, 0);
+			table.add(obj);
+		
+			obj = new THREE.Mesh(geometry, material);
+			obj.position.set(-1, 0.5, 0);
+			table.add(obj);
+
+			obj = new THREE.Mesh(geometry, material);
+			obj.position.set(1, 0.5, -1.5);
+			table.add(obj);
+
+			obj = new THREE.Mesh(geometry, material);
+			obj.position.set(-1, 0.5, -1.5);
+			table.add(obj);
+
+			obj = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.1, 1.9), material);
+			obj.position.set(0, 1, -0.74);
+			table.add(obj);
+
+			table.position.set(1, 0, -6.3);
+			
+			var plate = new THREE.Group();
+			scene.add(plate);
+
+			geometry = new THREE.CylinderGeometry(0.2, 0.08, 0.04, 32, 1, true);
+			material = new THREE.MeshStandardMaterial({color: 'white', side: THREE.DoubleSide});
+			obj = new THREE.Mesh(geometry, material);
+			plate.add(obj);
+			
+			geometry = new THREE.CircleGeometry(0.08);
+			obj = new THREE.Mesh(geometry, material);
+			obj.position.set(0, -0.02, 0);
+			obj.rotateX(-Math.PI / 2);
+			plate.add(obj);
+			
+			plate.position.set(0.5, 1.071, -6.4);
+
+			plate = plate.clone();
+			scene.add(plate);
+			plate.position.set(1.6, 1.071, -6.4);
+
+			plate = plate.clone();
+			scene.add(plate);
+			plate.position.set(1.6, 1.071, -7.6);
+
+			plate = plate.clone();
+			scene.add(plate);
+			plate.position.set(0.5, 1.071, -7.6);
 			
 		</script>
 	</body>
